@@ -919,33 +919,76 @@ html.sk-lowpower .liquid-glass-button {
   }
 }
 
-/* === Thinking Shimmer Effect — Pure CSS, infinite loop === */
-/* تأثير لمعان هادئ على كلمة Thinking — ضوء رملي يدور داخل الحروف بلا نهاية */
-.thinking-shimmer {
-  background: linear-gradient(90deg,
-    var(--sk-label2) 0%,
-    var(--sk-accent) 25%,
-    var(--sk-accent-bright) 50%,
-    var(--sk-accent) 75%,
-    var(--sk-label2) 100%
+
+
+/* === Sakeenah Thinking Indicator — منقول حرفيًا من thinking-indicator-final.html === */
+/* كلاسات خاصة (.dar-thinking-*) كي لا يتأثر بقية التطبيق. */
+/* الألوان تُحقن من المكوّن حسب الثيم: --dar-shimmer-base / --dar-shimmer-highlight. */
+.dar-thinking-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  direction: rtl;
+  white-space: nowrap;
+  font-family: var(--font-sans); /* خط ثمانية المحلي — لا خط خارجي */
+  font-size: 14px;
+  font-weight: 700; /* وزن نصوص الحالة الثانوية في التطبيق */
+  line-height: normal;
+  letter-spacing: normal;
+}
+
+.dar-thinking-orb-host {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.dar-thinking-orb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.dar-thinking-shimmer {
+  position: relative;
+  display: inline-block;
+  direction: rtl;
+  unicode-bidi: plaintext;
+  color: var(--dar-shimmer-base);
+}
+
+.dar-thinking-shimmer::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    var(--dar-shimmer-highlight) 50%,
+    transparent 60%,
+    transparent 100%
   );
-  background-size: 200% 100%;
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: thinking-shimmer-flow 3s linear infinite;
+  -webkit-text-fill-color: transparent;
+  animation: dar-thinking-shimmer 2000ms linear infinite;
 }
 
-@keyframes thinking-shimmer-flow {
-  0% {
-    background-position: 200% 0%;
-  }
-  100% {
-    background-position: -200% 0%;
-  }
+@keyframes dar-thinking-shimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .dar-thinking-shimmer::before { animation: none !important; }
+}
 
 /* Progressive top blur: standalone light-theme edge, independent of the capsule headers. */
 .progressive-blur {
@@ -1260,16 +1303,6 @@ html[data-theme="dark"] .cut-crystal-satin:hover {
 }
 html[data-theme="dark"] .cut-crystal-satin:active {
   box-shadow: var(--sk-drop);
-}
-
-/* Shimmer keeps its motion, loses the gold (ivory ramp) */
-html[data-theme="dark"] .thinking-shimmer {
-  background-image: linear-gradient(90deg,
-    #7c766a 0%,
-    #EEDFC2 25%,
-    #FBF3DE 50%,
-    #EEDFC2 75%,
-    #7c766a 100%);
 }
 
 /* One edge owner for rim targets (dark only): the physical rim paints the

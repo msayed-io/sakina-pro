@@ -42,7 +42,7 @@ import {
 import type { HadithAttachmentContext } from "@/types/hadith.types";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import SakeenahAvatar from "@/components/SakeenahAvatar";
+import SakeenahThinkingIndicator from "@/components/SakeenahThinkingIndicator";
 
 
 type Message = {
@@ -1566,12 +1566,7 @@ export const SakeenahAIScreen = React.memo(function SakeenahAIScreen({ onBack, u
 
             {isLoading && (
               <div className="flex justify-start w-full pr-1 py-2 pl-12">
-                <div className="relative inline-flex items-center gap-2">
-                  <SakeenahAvatar animation="thinking" size={32} />
-                  <span dir="ltr" className="text-[14px] font-display font-bold select-none thinking-shimmer">
-                    Thinking
-                  </span>
-                </div>
+                <SakeenahThinkingIndicator />
               </div>
             )}
             <div ref={messagesEndRef} />
